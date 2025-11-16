@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: swissai-summit-backend
+    env: node
+    region: frankfurt
+    plan: starter
+    buildCommand: pnpm install && pnpm build:server
+    startCommand: node server/_core/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BUILT_IN_FORGE_API_KEY
+        sync: false
+      - key: BUILT_IN_FORGE_API_URL
+        value: https://api.manus.im
+      - key: PORT
+        value: 3000
+
+databases:
+  - name: swissai-summit-db
+    databaseName: swissai_summit
+    plan: starter
+    region: frankfurt
